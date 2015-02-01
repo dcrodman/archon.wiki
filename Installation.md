@@ -16,6 +16,7 @@ Go requires you to set you [GOPATH environment variable](http://golang.org/doc/c
     go install login_server
 
 Your directory structure should now look something like this (your build directory in pkg may be different):
+
     bin/
         login_server
     pkg/
