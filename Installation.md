@@ -1,4 +1,6 @@
-Archon is developed and built using Golang's standard toolchain, which should allow it to be compiled an run anywhere Golang and MySQL can run. See the [architecture page](https://github.com/dcrodman/archon/wiki/Architecture) for details on some of the terminology and reasoning.
+Archon is developed and built using Golang's standard toolchain, which should allow it to be compiled an run anywhere Golang and MySQL can run. See the [Architecture page](https://github.com/dcrodman/archon/wiki/Architecture) for details on some of the terminology and reasoning.
+
+After following these instructions, you'll want to head over to the [Configuration page](https://github.com/dcrodman/archon/wiki/Configuration) for details on what to set up.
 
 ### Patch Server
 As of 1/31/15, the project only contains the login server, which is under active development. It will eventually contain all four, but until the patch server is developed you'll need to set one up in order for the client to make it to the login server. 
