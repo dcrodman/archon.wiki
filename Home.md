@@ -1,1 +1,3 @@
-Welcome to the archon wiki!
+The Archon server project spawned off of [my initial efforts](https://github.com/dcrodman/tethealla2.0) with porting Tethealla (http://pioneer2.net) to *nix systems. I switched languages for several reasons, the foremost being that the extra speed and control offered by C++ wasn't worth the complexity overhead and the long development cycle (or the headaches). The project is already on its way to being a much more robust and stable implementation.
+
+See the links to the right for details on architecture and installation.
