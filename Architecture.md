@@ -1,0 +1,1 @@
+The Phantasy Star Online Blue Burst client logically connects to four distinct servers - Patch, Login, Shipgate, and Character. 
