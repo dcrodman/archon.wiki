@@ -8,10 +8,11 @@ As of 1/31/15, the project only contains the login server, which is under active
 Fortunately, the patch and login servers do not directly communicate and none of the existing implementations (Tethealla, Newserv, or Sylverant) use the credentials sent by the client to log in. That said, you have a choice of server to use - for development, I use my implementation ([Tethealla 2.0](https://github.com/dcrodman/tethealla2.0)) and only build the patch server. Configuration is very similar to archon and the only three dependencies are the first three listed in its README. However you are free to use any other implementation you like.
 
 ### Login Server
-Go requires you to set you [GOPATH environment variable](http://golang.org/doc/code.html) in order to invoke *go build* or *go run*, so these instructions include a way of doing that and leave any shortcuts up to you. To compile the login server:
+Go requires you to set you [GOPATH environment variable](http://golang.org/doc/code.html) in order to invoke *go build* or *go run*, so these instructions include one way setting it but leave you free to hand it however you like. To compile the login server:
 
     git clone git@github.com:dcrodman/archon.git # if you don't already have the code
     mkdir pkg bin
+    export GOPATH=$(pwd)
     go get github.com/go-sql-driver/mysql/
     go install login_server
 
