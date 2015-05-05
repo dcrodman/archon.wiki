@@ -1,4 +1,4 @@
-Each server has a set of configuration options, which are handled in the code by each package's configuration.go. Base configuration files can be found in archon/config/ in the main repository. The servers will look for configuration files first in your current working directory when the server is run and then in /usr/local/share/archon.
+Each server has a set of configuration options, which are handled in the code by each package's configuration.go. The configuration files use JSON encoding and some examples/base configs be found in archon/config/ in the main repository. The servers will look for config files first in your current working directory when the server is run and then in /usr/local/share/archon.
 
 ### Login Server
 Config file login_config.json expected to be in working directory or /usr/local/share/archon
