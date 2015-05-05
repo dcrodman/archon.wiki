@@ -1,1 +1,17 @@
-Under construction.
+Each server has a set of configuration options, which are handled in the code by each package's configuration.go. 
+
+# Login Server
+Config file login_config.json expected to be in working directory or /usr/local/share/archon
+
+Parameters
+* Hostname (string): Hostname/IP on which to listen (defaults to 127.0.0.1)
+* LoginPort (string): Port on which the LOGIN portion will listen (defaults to 12000)
+* CharacterPort (string): Port on which the CHARACTER portion will listen (defaults to 12001)
+* DBHost (string): Hostname/IP of database (defaults to 127.0.0.1)
+* DBPort (string): Port on on DBHost on which to connect
+* DBName (string): Name of the SQL database that contains all of the tables in archondb.sql
+* DBUsername (string): Username with which to connect (must have 
+* DBPassword (string)
+* Logfile (string): Full path to a log file. If none is provided it will default to standard out
+* LogLevel (int): [1,4], defaults to 1. The lower the number, the less output from the server. 
+* DebugMode (bool): true|false. Enable debugging features (notably verbose packet logging)
