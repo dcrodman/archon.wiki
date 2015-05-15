@@ -8,7 +8,7 @@ Parameters
 * PatchPort (string): Port on which the PATCH portion will listen (defaults to 11000)
 * DataPort (string): Port on which the CHARACTER portion will listen (defaults to 11001)
 * PatchDir (string): Full path to the directory containing the patch files
-* WelcomeMessage (string): Message to be displayed to the user while updating
+* WelcomeMessage (string): Message to be displayed to the user while updating (default: "Unconfigured Welcome Message")
 * Logfile (string): Full path to a log file. If none is provided it will default to standard out
 * LogLevel (int): [1,4], defaults to 1. The lower the number, the less output from the server. 
 * DebugMode (bool): true|false. Enable debugging features (notably verbose packet logging)
