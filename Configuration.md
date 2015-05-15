@@ -1,5 +1,18 @@
 Each server has a set of configuration options, which are handled in the code by each package's configuration.go. The configuration files use JSON encoding and some examples/base configs be found in archon/config/ in the main repository. The servers will look for config files first in your current working directory when the server is run and then in /usr/local/share/archon.
 
+### Patch Server
+Config file patch_config.json expected to be in working directory or /usr/local/share/archon
+
+Parameters
+* Hostname (string): Hostname/IP on which to listen (defaults to 127.0.0.1)
+* PatchPort (string): Port on which the PATCH portion will listen (defaults to 11000)
+* DataPort (string): Port on which the CHARACTER portion will listen (defaults to 11001)
+* PatchDir (string): Full path to the directory containing the patch files
+* WelcomeMessage (string): Message to be displayed to the user while updating
+* Logfile (string): Full path to a log file. If none is provided it will default to standard out
+* LogLevel (int): [1,4], defaults to 1. The lower the number, the less output from the server. 
+* DebugMode (bool): true|false. Enable debugging features (notably verbose packet logging)
+
 ### Login Server
 Config file login_config.json expected to be in working directory or /usr/local/share/archon
 
