@@ -7,6 +7,7 @@ Parameters
 * Hostname (string): Hostname/IP on which to listen (defaults to 127.0.0.1)
 * PatchPort (string): Port on which the PATCH portion will listen (defaults to 11000)
 * DataPort (string): Port on which the CHARACTER portion will listen (defaults to 11001)
+* MaxConnections (int): Maximum number of connections to allow (defaults to 30,000)
 * PatchDir (string): Full path to the directory containing the patch files
 * WelcomeMessage (string): Message to be displayed to the user while updating (default: "Unconfigured Welcome Message")
 * Logfile (string): Full path to a log file. If none is provided it will default to standard out
@@ -20,6 +21,7 @@ Parameters
 * Hostname (string): Hostname/IP on which to listen (defaults to 127.0.0.1)
 * LoginPort (string): Port on which the LOGIN portion will listen (defaults to 12000)
 * CharacterPort (string): Port on which the CHARACTER portion will listen (defaults to 12001)
+* MaxConnections (int): Maximum number of connections to allow (defaults to 30,000)
 * DBHost (string): Hostname/IP of database (defaults to 127.0.0.1)
 * DBPort (string): Port on on DBHost on which to connect
 * DBName (string): Name of the SQL database that contains all of the tables in archondb.sql
