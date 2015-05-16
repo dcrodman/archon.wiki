@@ -1,9 +1,9 @@
 Each server has a set of configuration options, which are handled in the code by each package's configuration.go. The configuration files use JSON encoding and some examples/base configs be found in archon/config/ in the main repository. The servers will look for config files first in your current working directory when the server is run and then in /usr/local/share/archon.
 
-### Patch Server
+## Patch Server
 Config file patch_config.json expected to be in working directory or /usr/local/share/archon
 
-Parameters
+### Parameters
 * Hostname (string): Hostname/IP on which to listen (defaults to 127.0.0.1)
 * PatchPort (string): Port on which the PATCH portion will listen (defaults to 11000)
 * DataPort (string): Port on which the CHARACTER portion will listen (defaults to 11001)
@@ -14,10 +14,10 @@ Parameters
 * LogLevel (int): [1,4], defaults to 1. The lower the number, the less output from the server. 
 * DebugMode (bool): true|false. Enable debugging features (notably verbose packet logging)
 
-### Login Server
+## Login Server
 Config file login_config.json expected to be in working directory or /usr/local/share/archon
 
-Parameters
+### Parameters
 * Hostname (string): Hostname/IP on which to listen (defaults to 127.0.0.1)
 * LoginPort (string): Port on which the LOGIN portion will listen (defaults to 12000)
 * CharacterPort (string): Port on which the CHARACTER portion will listen (defaults to 12001)
@@ -30,3 +30,6 @@ Parameters
 * Logfile (string): Full path to a log file. If none is provided it will default to standard out
 * LogLevel (int): [1,4], defaults to 1. The lower the number, the less output from the server. 
 * DebugMode (bool): true|false. Enable debugging features (notably verbose packet logging)
+
+### Parameter Files
+In addition to the config file, the login server also requires several parameter files that are sent to the client. All of the expected files are located in the config/parameters directory in the source tree, it's easiest to just copy that folder from there into your configuration directory along with the JSON config files.
