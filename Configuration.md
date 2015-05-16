@@ -14,6 +14,9 @@ Config file patch_config.json expected to be in working directory or /usr/local/
 * LogLevel (int): [1,4], defaults to 1. The lower the number, the less output from the server. 
 * DebugMode (bool): true|false. Enable debugging features (notably verbose packet logging)
 
+### Patch Files
+The server won't start without at least one patch file present in the directory specified by PatchDir. Patch files are simply files from the game client that you wish to be compared every time clients connect, and should include anything that you don't want tampered with.
+
 ## Login Server
 Config file login_config.json expected to be in working directory or /usr/local/share/archon
 
