@@ -25,6 +25,7 @@ Config file login_config.json expected to be in working directory or /usr/local/
 * LoginPort (string): Port on which the LOGIN portion will listen (defaults to 12000)
 * CharacterPort (string): Port on which the CHARACTER portion will listen (defaults to 12001)
 * MaxConnections (int): Maximum number of connections to allow (defaults to 30,000)
+* ParametersDir (string): Full path to the directory containing your parameter files (defaults to /usr/local/share/archon/parameters)
 * DBHost (string): Hostname/IP of database (defaults to 127.0.0.1)
 * DBPort (string): Port on on DBHost on which to connect
 * DBName (string): Name of the SQL database that contains all of the tables in archondb.sql
