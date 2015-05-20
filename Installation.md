@@ -10,7 +10,7 @@ Go requires you to set you [GOPATH environment variable](http://golang.org/doc/c
 
     git clone --recursive git@github.com:dcrodman/archon.git # if you don't already have the code
     mkdir pkg bin
-    export GOPATH=$(pwd)
+    export GOPATH=$(pwd) # this works on *nix, Windows version will vary
     go install patch_server login_server
 
 Your directory structure should now look something like this (your build directory in pkg may be different):
@@ -33,3 +33,17 @@ Your directory structure should now look something like this (your build directo
 You have a couple of options for running the servers. Most people will probably want to be able to move the binaries into a different directory for various reasons (to keep everything contained with the configuration files, for instance). If you've run the _go install_ commands above, you should be able to move the executables anywhere on your system and run them. Side note: any of the servers that require database access will refuse to start up if they fail to connect to a MySQL instance with the parameters in their configuration files.
 
 If you want the latest and greatest without much effort, do a _go run src/servername/main.go_ from inside your Archon checkout in order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop, and re-run the server using that same command.
+
+An example production setup might looks like this on a Linux machine:
+
+    /home/username/
+        patch_config.json
+        login_config.json
+        patches/
+            PsoBB.exe
+            ...whatever other files...
+        parameters/
+            ...contents of config/parameters in src...
+        login_server.bin
+        patch_server.bin
+        
