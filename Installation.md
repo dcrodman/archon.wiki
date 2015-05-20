@@ -1,6 +1,6 @@
 Archon is developed and built using Golang's standard toolchain, which should allow it to be compiled an run anywhere Golang and MySQL can run. See the [Architecture page](https://github.com/dcrodman/archon/wiki/Architecture) for details on some of the terminology and reasoning.
 
-After following these instructions, you'll want to head over to the [Configuration page](https://github.com/dcrodman/archon/wiki/Configuration) for details on what to set up.
+After following these instructions, you'll want to head over to the [Configuration page](https://github.com/dcrodman/archon/wiki/Configuration) for details on what configuration options you might want to set.
 
 ### Database
 Archon is built to use a MySQL database and the SQL to create all of the tables can be found in archon/database/archondb.sql. Some of the configuration files (see Configuration wiki page) require database connection information and the user will need a bunch of permissions on the database you create, so it's easiest to just grant it all permissions on the db you're using. For the sake of your database security, please don't use the root user.
@@ -36,7 +36,7 @@ If you want the latest and greatest without much effort, do a _go run src/server
 
 An example production setup might looks like this on a Linux machine:
 
-    /home/username/
+    /home/username/archon
         patch_config.json
         login_config.json
         patches/
