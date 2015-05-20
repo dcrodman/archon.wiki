@@ -30,4 +30,6 @@ Your directory structure should now look something like this (your build directo
         patch_server/
         login_server/
 
-To run any of the servers, run *./bin/server_name* (e.x. *./bin/patch_server*). Any of the servers that require database access will refuse to start up if they fail to connect to a MySQL instance with the parameters in their configuration files.
+You have a couple of options for running the servers. Most people will probably want to be able to move the binaries into a different directory for various reasons (to keep everything contained with the configuration files, for instance). If you've run the _go install_ commands above, you should be able to move the executables anywhere on your system and run them. Side note: any of the servers that require database access will refuse to start up if they fail to connect to a MySQL instance with the parameters in their configuration files.
+
+If you want the latest and greatest without much effort, do a _go run src/servername/main.go_ from inside your Archon checkout in order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop, and re-run the server using that same command.
