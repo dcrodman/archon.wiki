@@ -34,7 +34,7 @@ You have a couple of options for running the servers. Most people will probably 
 
 If you want the latest and greatest without much effort, do a _go run src/servername/main.go_ from inside your Archon checkout in order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop, and re-run the server using that same command.
 
-An example production setup might looks like this on a Linux machine:
+A production setup might look something like this on a Linux machine:
 
     /home/username/archon
         patches/
