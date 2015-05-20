@@ -20,7 +20,7 @@ Your directory structure should now look something like this (your build directo
         login_server
     pkg/
         darwin_amd64/
-            github.com/
+            go-sql-driver/
             libarchon/
             patch_server/
             login_server/
@@ -47,3 +47,16 @@ An example production setup might looks like this on a Linux machine:
         patch_config.json
         patch_server.bin
         
+Or if you took the second approach and wanted to _go run src/servername/main.go_:
+
+    /usr/local/share/archon
+        patches/
+            PsoBB.exe
+            ...whatever other files...
+        parameters/
+            ...contents of config/parameters in src...
+        login_config.json
+        patch_config.json
+
+    /home/username/archon   (or wherever you did your git clone)
+        ...same source tree as above... 
