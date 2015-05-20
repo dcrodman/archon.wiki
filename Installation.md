@@ -37,13 +37,13 @@ If you want the latest and greatest without much effort, do a _go run src/server
 An example production setup might looks like this on a Linux machine:
 
     /home/username/archon
-        patch_config.json
-        login_config.json
         patches/
             PsoBB.exe
             ...whatever other files...
         parameters/
             ...contents of config/parameters in src...
+        login_config.json
         login_server.bin
+        patch_config.json
         patch_server.bin
         
