@@ -2,6 +2,7 @@ Each server has a set of configuration options, which are handled in the code by
 
 ## Patch Server
 ***
+
 Config file patch_config.json expected to be in working directory or /usr/local/share/archon
 
 ### Parameters
@@ -20,6 +21,7 @@ The server won't start without at least one patch file present in the directory 
 
 ## Login Server
 ***
+
 Config file login_config.json expected to be in working directory or /usr/local/share/archon
 
 ### Parameters
@@ -42,4 +44,5 @@ Config file login_config.json expected to be in working directory or /usr/local/
 
 ### Parameter Files
 ***
+
 In addition to the config file, the login server also requires several parameter files that are sent to the client. All of the expected files are located in the config/parameters directory in the source tree, it's easiest to just copy that folder from there into your configuration directory along with the JSON config files. For example, you might put it in /usr/local/share/archon/parameters.
