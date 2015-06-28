@@ -38,7 +38,7 @@ If you want the latest and greatest without much effort, then from inside your A
     go build servername
     ./bin/servername
 
-In order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop, and repeat those steps. You can also use _go run src/servername/main.go_ to start a server.
+In order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop the server, and repeat those steps. You can also use _go run src/servername/main.go_ to start a server.
 
 A production setup might look something like this on a Linux machine:
 
