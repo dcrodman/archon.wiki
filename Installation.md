@@ -33,7 +33,12 @@ Your directory structure should now look something like this (your build directo
 ### Deployment
 You have a couple of options for running the servers. Most people will probably want to be able to move the binaries into a different directory for various reasons (to keep everything contained with the configuration files, for instance). If you've run the _go install_ commands above, you should be able to move the executables anywhere on your system and run them. Side note: any of the servers that require database access will refuse to start up if they fail to connect to a MySQL instance with the parameters in their configuration files.
 
-If you want the latest and greatest without much effort, do a _go build servername_ and then _./bin/servername_ from inside your Archon checkout in order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop, and repeat those steps. You can also use _go run src/servername/main.go_ to start a server.
+If you want the latest and greatest without much effort, then from inside your Archon checkout: 
+
+    go build servername
+    ./bin/servername
+
+In order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop, and repeat those steps. You can also use _go run src/servername/main.go_ to start a server.
 
 A production setup might look something like this on a Linux machine:
 
