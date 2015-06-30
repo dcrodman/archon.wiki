@@ -8,7 +8,7 @@ Config file patch_config.json expected to be in working directory or /usr/local/
 * **PatchPort** (string): Port on which the PATCH portion will listen (defaults to 11000)
 * **DataPort** (string): Port on which the CHARACTER portion will listen (defaults to 11001)
 * **MaxConnections** (int): Maximum number of connections to allow (defaults to 30,000)
-* **PatchDir** (string): Full path to the directory containing the patch files
+* **PatchDir** (string): Full (or relative to the current directory) path to the directory containing the patch files
 * **WelcomeMessage** (string): Message to be displayed to the user while updating (defaults to "Unconfigured Welcome Message")
 * **Logfile** (string): Full path to a log file (defaults to standard out, i.e. console output)
 * **LogLevel** (int): [1,4], defaults to 1. The lower the number, the less output from the server
@@ -28,7 +28,7 @@ Config file login_config.json expected to be in working directory or /usr/local/
 * **ShipgatePort** (string): Port # matching WebPort in the shipgate config
 * **WelcomeMessage** (string): Scrolling welcome message to display to the user on the ship selection screen (defaults to "Add a welcome message..,", so you should probably set this)
 * **MaxConnections** (int): Maximum number of connections to allow (defaults to 30,000)
-* **ParametersDir** (string): Full path to the directory containing your parameter files (defaults to /usr/local/share/archon/parameters)
+* **ParametersDir** (string): Full (or relative to the current directory) path to the directory containing your parameter files (defaults to /usr/local/share/archon/parameters)
 * **DBHost** (string): Hostname/IP of database (defaults to 127.0.0.1)
 * **DBPort** (string): Port on on DBHost on which to connect
 * **DBName** (string): Name of the SQL database that contains all of the tables in archondb.sql
