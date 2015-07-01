@@ -2,7 +2,7 @@ Archon is developed and built using Golang's standard toolchain, which should al
 
 After following these instructions, you'll want to head over to the [Configuration page](https://github.com/dcrodman/archon/wiki/Configuration) for details on what to set up.
 
-### Database
+#### Database
 ***
 
 Archon is built to use a MySQL database and the SQL to create all of the tables can be found in archon/database/archondb.sql. Some of the configuration files (see Configuration wiki page) require database connection information and the user will need a bunch of permissions on the database you create, so it's easiest to just grant it all permissions on the db you're using. For the sake of your database security, please don't use the root user.
@@ -15,7 +15,7 @@ Example:
     mysql> grant all on archondb.* to 'archonadmin';
     mysql> source /path/to/archon/database/archondb.sql
 
-### Server Binaries
+#### Server Binaries
 ***
 
 Go requires you to set you [GOPATH environment variable](http://golang.org/doc/code.html) in order to invoke *go build* or *go run*, so these instructions include one way of setting it but you're free to handle it however you like. To compile the project:
@@ -46,7 +46,7 @@ Your directory structure should now look something like this (your build directo
         ship_server/
         shipgate_server/
 
-### Deployment
+#### Deployment
 ***
 
 You have a couple of options for running the servers. Most people will probably want to be able to move the binaries into a different directory for various reasons (to keep everything contained with the configuration files, for instance). If you've run the _go install_ commands above, you should be able to move the executables anywhere on your system and run them. Side note: any of the servers that require database access will refuse to start up if they fail to connect to a MySQL instance with the parameters in their configuration files.
@@ -85,8 +85,12 @@ Or if you took the second approach and wanted to _go run src/servername/main.go_
     /home/username/archon   (or wherever you did your git clone)
         ...same source tree as above... 
 
-### RSA Keys
+#### RSA Keys
+***
+
 TODO
 
-### Patch Client
+#### Patch Client
+***
+
 TODO
