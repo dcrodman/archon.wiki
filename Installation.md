@@ -90,10 +90,12 @@ Or if you took the second approach and wanted to _go run src/servername/main.go_
 
 #### RSA Keys
 ***
-
 TODO
 
 #### Patch Client
 ***
+TODO
 
+#### Deploying Standalone Ships
+***
 TODO
