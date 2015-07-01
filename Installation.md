@@ -53,7 +53,7 @@ You have a couple of options for running the servers. Most people will probably 
 
 If you want the latest and greatest without much effort, then from inside your Archon checkout: 
 
-    go build servername
+    go install servername
     ./bin/servername
 
 In order to run a particular server. When you want to make sure you've updated, do a _git pull_, stop the server, and repeat those steps. You can also use _go run src/servername/main.go_ to start a server.
@@ -70,6 +70,7 @@ A production setup might look something like this on a Linux machine:
         login_server.bin
         patch_config.json
         patch_server.bin
+        ...other server binaries/json...
         
 Or if you took the second approach and wanted to _go run src/servername/main.go_:
 
@@ -79,6 +80,8 @@ Or if you took the second approach and wanted to _go run src/servername/main.go_
             ...whatever other files...
         parameters/
             ...contents of config/parameters in src...
+        keys/
+            ...RSA key files you've generated (see below)...
         login_config.json
         patch_config.json
 
