@@ -23,7 +23,7 @@ Go requires you to set you [GOPATH environment variable](http://golang.org/doc/c
     git clone --recursive git@github.com:dcrodman/archon.git # if you don't already have the code
     mkdir pkg bin
     export GOPATH=$(pwd) # this works on *nix, Windows version will vary
-    go install patch_server login_server shipgate_server ship_server
+    go install patch_server login_server ship_server
 
 Your directory structure should now look something like this (your build directory in pkg may be different):
 
@@ -31,7 +31,6 @@ Your directory structure should now look something like this (your build directo
         patch_server
         login_server
         ship_server
-        shipgate_server
     pkg/
         darwin_amd64/
             go-sql-driver/
@@ -44,7 +43,6 @@ Your directory structure should now look something like this (your build directo
         patch_server/
         login_server/
         ship_server/
-        shipgate_server/
 
 #### Deployment
 ***
@@ -66,8 +64,6 @@ A production setup might look something like this on a Linux machine:
             ...whatever other files...
         parameters/
             ...contents of config/parameters in src...
-        login_config.json
-        login_server.bin
         patch_config.json
         patch_server.bin
         ...other server binaries/json...
@@ -84,6 +80,7 @@ Or if you took the second approach and wanted to _go run src/servername/main.go_
             ...RSA key files you've generated (see below)...
         login_config.json
         patch_config.json
+        ship_config.json
 
     /home/username/archon   (or wherever you did your git clone)
         ...same source tree as above... 
