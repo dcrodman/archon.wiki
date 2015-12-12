@@ -24,7 +24,7 @@ The main config file should be named server_config.json and is expected to be in
 * **DBUsername** (string): Username with which to connect (must have admin privileges on DBName)
 * **DBPassword** (string): Password for the account matching DBUsername
 * **Logfile** (string): Full path to a log file (defaults to standard out, i.e. console output)
-* **LogLevel** (int): [1,4], defaults to 1. The lower the number, the less output from the server.
+* **LogLevel** (string): [panic|fatal|error|warn|info|debug] (defaults to warn). Sets the verbosity of the logger
 * **DebugMode** (bool): true|false. Enable debugging features, notably verbose packet logging (defaults to false)
 * **ShipName** (string): Name of the ship displayed to connected clients
 
