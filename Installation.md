@@ -38,7 +38,9 @@ When Archon starts up, it will look for its configuration file in the same direc
     
     /usr/local/etc/archon
 
-It doesn't particularly matter where your executable lives (your $GOPATH/bin is probably the easiest) so long as you put all of your configuration in that directory. For example, a production setup might look something like this on a Linux machine:
+It doesn't particularly matter where your executable lives (your $GOPATH/bin is probably the easiest) so long as you put all of your configuration in that directory. Configuration files that should be sensible defaults can be found in the _setup/_ directory of the project's source.
+
+An example setup on a Linux machine:
 
     /home/dcrodman/godev/bin/
             archon
