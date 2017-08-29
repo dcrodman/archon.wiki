@@ -10,6 +10,7 @@ In order to install and run Archon, you need to have Go and MongoDB installed:
 ***
 
 Archon is built to use a MongDB database for all of its storage needs. After installing MongoDB (see the Prerequisites section above), all you need to do is create a database for archon along with a user that has permissions to access all collections. For example:
+
 	> use archondb
 	> db.createUser({
 		"user":"archonadmin",
