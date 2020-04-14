@@ -35,7 +35,7 @@ packet_analyzer [mode] [mode args]
         Starts an HTTP server as well as a TCP server that can accept packet data and convert it
         into a common format. Archon already knows how to send to this (just set debug_mode: true 
         and an address for packet_analyzer_address in config.yaml) but the TCP server is a little
-        more rudimentary but easier to communicate with from C. See code below.
+        more rudimentary for the sake of communicating with it from C. See code below.
 
         This server collects all packet logs over the course of one or more server runs and generates
         *.session files containing formatted JSON data with the packet data and some metadata. This is
@@ -51,6 +51,66 @@ packet_analyzer [mode] [mode args]
         each session file input.
 ```
 The best about about this tool is being able to combine the summary/compact functions with tools like `diff` to show exactly what Archon sent vs what the other servers sent.
+
+This is the code I added to my version of tethealla. You'll want to add this to the encryptcopy, decryptcopy, and welcome messages.
+
+```c
+typedef struct st_packet_analyzer_pkt {
+	char server_name[10];
+	char session_name[10];
+	char source[10];
+	char destination[10];
+} packet_analyzer_pkt;
+
+void send_packet_analyzer_packet(
+	const unsigned char* pkt,
+	int size,
+	const char* session_id,
+	const char* src,
+	const char* dest
+) {
+	packet_analyzer_pkt p;
+	memcpy(p.server_name, "tethealla", 9);
+	memcpy(p.session_name, session_id, strlen(session_id));
+	memcpy(p.source, src, strlen(src));
+	memcpy(p.destination, dest, strlen(dest));
+
+	int port = 7001;
+	char* host = "192.168.1.4";
+	int sockfd; 
+	struct sockaddr_in serv_addr;
+
+	if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
+		return;
+	}
+
+	serv_addr.sin_family = AF_INET;
+	serv_addr.sin_port = htons(port);
+	serv_addr.sin_addr.s_addr = inet_addr(host);
+
+	if ((connect(sockfd, &serv_addr, sizeof(serv_addr)) < 0)) {
+		return;
+	}
+
+	int totalSize = sizeof(struct st_packet_analyzer_pkt) + size;
+
+	unsigned char* buffer = (unsigned char*)calloc(totalSize, sizeof(unsigned char));
+	memcpy(buffer, (const unsigned char*)&p, sizeof(p));
+	memcpy(buffer + sizeof(p), pkt, size);
+
+	int bytes, sent = 0; 
+	while (sent < totalSize) {
+		bytes = send(sockfd, buffer + sent, totalSize - sent, 0);
+		if (bytes < 0) {
+			break;
+		}
+		sent += bytes;
+	}
+
+	closesocket(sockfd);
+	free(buffer);
+}
+```
 
 ### cmd/patcher
 Handy utility for patching PSOBB executables. I used this for generating the clients in my setup above. Usage instructions are in both the package docs as well as README.md.
