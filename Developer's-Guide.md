@@ -75,8 +75,8 @@ void send_packet_analyzer_packet(
 	memcpy(p.source, src, strlen(src));
 	memcpy(p.destination, dest, strlen(dest));
 
-	int port = 7001;
-	char* host = "192.168.1.4";
+	int port = 7001; // port on which the packet_analyzer TCP handler is listening
+	char* host = ""; // your IP address here
 	int sockfd; 
 	struct sockaddr_in serv_addr;
 
