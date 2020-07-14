@@ -1,5 +1,3 @@
-PSOBB Client 
-
 ## Server IP
 The IP address is stored in client as 0x18 byte chunks (Little Endian), padded with zeros should allow any resolvable hostname.
 
