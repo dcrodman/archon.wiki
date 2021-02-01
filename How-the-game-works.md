@@ -305,7 +305,7 @@ Type: 0005
 Size: 0008 (8) bytes
 ```
 
-### Phase 3: (Optional) Dressing Room / Recreate
+#### Phase 3: (Optional) Dressing Room / Recreate
 User has the option of changing some properties of their character or creating a new character in that slot, replacing the past one entirely.
 
 Example:
