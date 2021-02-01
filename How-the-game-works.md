@@ -1,6 +1,6 @@
 The PSOBB client expects there to be four logically distinct servers with which it can communicate: the Login server, the Character server, the Ship server, and the Block server. These servers are disambiguated by port and as the user makes selections the client connects to each of these servers in sequence. The flow looks like this:
 
-[[Archon Client Flow]]
+[[images/Archon_Client_Flow.png]]
 
 Here's a quick rundown of what each server does and a summarized exchange with each one. Eventually I'll update this output with the names of the packets but for now you can search for the types in the [packets package](https://github.com/dcrodman/archon/tree/master/internal/packets).
 
