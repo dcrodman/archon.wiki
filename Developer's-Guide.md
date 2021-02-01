@@ -11,13 +11,14 @@ Generally speaking, development on Archon is more or less linear since the proce
 ## Setting Up
 Your setup doesn't have to look like mine but for reference my personal setup consists of:
   * MacOS
-  * Goland (IMO, the best Go support and superb debugger integration)
+  * Goland/VSCode
   * A local Postgres instance for archon
   * Supporting files (config, patches, parameters, etc. in `/usr/local/etc/archon`) 
   * A Windows VM running in Parallels with
     + Visual Studio Community (tethealla was built with VC++ and it's impossible to open VC++ projects with anything else)
     + A custom tethealla codebase with packet logging, comments, light refactoring, etc.
     + Sylverant codebase, mostly for reference (but I did have this working in a previous VM)
+    + Newserv codebase, also for reference
     + A PSOBB client patched to point to my Macbook's subnet IP (to connect to Archon)
     + A PSOBB client patched to point to localhost (to connect to Tethealla)
   * More often than not, an instance of the `packet_analyzer` tool running (see the ([Tools](#tools)) section)
@@ -26,7 +27,7 @@ A note about the `/usr/local/etc/archon` - as I develop it's obviously easiest t
 
 ## Tools
 ### cmd/packet_analyzer
-I wish I'd this tool back in 2014, it's by far the most useful one I've ever written for this project. Essentially this utility exist acts as a mechanism for capturing packet logs in a structured format so that additional tools can be written to spot differences in what Archon is doing vs the other servers.
+I wish I'd thought to build this tool back in 2014, it's by far the most useful one I've ever written for this project. Essentially this utility exist acts as a mechanism for capturing packet logs in a structured format so that additional tools can be written to spot differences in what Archon is doing vs the other servers.
 
 Quick summary of the modes in `man`ish form:
 ```
