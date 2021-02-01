@@ -90,7 +90,7 @@ Type: 0019
 Size: 0010 (16) bytes
 ```
 
-### Character Server
+## Character Server
 This one is beefy and consists of three distinct "phases" - the client will disconnect and reconnect three times depending on the actions the user takes.
 
 #### Phase 1: Options, Guildcard Data, Parameters, Character previews
@@ -344,14 +344,14 @@ Type: 0019
 Size: 0010 (16) bytes
 ```
 
-### Ship Server
+## Ship Server
 TODO
 
 Example:
 ```
 ```
 
-### Block Server
+## Block Server
 TODO
 
 
