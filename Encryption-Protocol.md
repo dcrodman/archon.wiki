@@ -25,3 +25,15 @@ Key Schedule Initialization 
 	•	Different from standard blowfish
 * Updated P table is XOR'd with the previously salted key by incrementally combining adjacent keys (shifted into position) for a total of four bytes and wrapping around at the key length
    - ex. (essentially) p[0] ^=  key[0] | key[1] | key[2] | key[3] (positions 0xAABBCCDD); later..                          p[1] ^= key[47] | key[48] | key[0] | key[1]
+
+## Client Encryption Keys
+
+Blowfish parameters divided into 2 separate (LE) chunks. To locate in an exe, just look for the LE occurrence of the start and end of the P table (which is one entry) and the start and end of the S tables (which are the second entry)
+
+Offsets for version TethVer 1.25.10: 
+* 0x572E00 (72 bytes - the P entry)
+* 0x571D00 (4096 bytes - the combined S boxes)
+
+Offsets for version TethVer 1.25.13
+* 0x574c2a (72 bytes - P entry)
+* 0x573b2a (4096 bytes - the combined S boxes)
