@@ -1,14 +1,22 @@
-## Development Process
-Generally speaking, development on Archon is more or less linear since the process looks something like this:
+## What do you need help with?
+My overall strategy for the server has evolved over time but the general approach is to try to get as many packets at least loosely implemented as possible. To that end, I spend my time working on one of three areas.
+
+### Implementing new packets
+This is what I spend the majority of my time working on, at least until Archon can do the very basic game flows. I mostly use Tethealla as a reference since it's the most feature complete Blue Burst server. The cycle looks something like this:
   1. Run a PSOBB client against Archon
   2. Client halts, crashes, or generally does something unexpected
-  3. Run a PSOBB client against Tethealla and/or Sylverant (or check local logs)
-  4. Figure out what packet Archon is missing
-  5. Implement whatever is required to properly send that packet (usually requires reading Tethealla/Sylverant/Newserv to figure out what data is in there)
+  3. Figure out what packet Archon is missing by comparing to logs from Tethealla
+  5. Implement whatever is required to properly send that packet (either by making my own guesses or by reading Tethealla/Sylverant/Newserv to figure out what data is in there)
   6. Commit the code to Archon after testing all of it
   7. Repeat
 
-## Setting Up
+### Improving the handling of existing packets
+Given the goal of just building in the basic support for as many packets as possible, I often skim over things or leave chunks of packets unused. Sometimes this is because the other servers do it, other times because I'm just punting it for later. This is probably the biggest help for others to come in and fill in since it's easier to carve out a small chunk and dive deep into what the other servers do.
+
+### Improving development tools
+There are a few tools I've built to try to make working on the server easier. The most useful one by far is the packer analyzer, which can record packets exchanged between the client and server and spit out the packets in useful formats. Every now and then I'll add features to add more information or generally try to make it easier to figure out what packets do.
+
+## Setting up
 Your setup doesn't have to look like mine but for reference my personal setup consists of:
   * MacOS
   * Goland/VSCode
@@ -21,12 +29,12 @@ Your setup doesn't have to look like mine but for reference my personal setup co
     + Newserv codebase, also for reference
     + A PSOBB client patched to point to my Macbook's subnet IP (to connect to Archon)
     + A PSOBB client patched to point to localhost (to connect to Tethealla)
-  * More often than not, an instance of the `packet_analyzer` tool running (see the ([Tools](#tools)) section)
+  * More often than not, an instance of the packet analyzer tool running (see the ([Tools](#tools)) section)
 
 A note about the `/usr/local/etc/archon` - as I develop it's obviously easiest to be able to run the `cmd/server` directly from an IDE for the sake of attaching a debugger and not needing intermediate steps. To support this I keep everything that would be needed for a production Archon instance in that directory outside the codebase so that I don't have to tamper with the checked in files and they can remain there as defaults. Whenever I add new config values I always add to `setup/config.yaml` before altering my own.
 
 ## Tools
-### cmd/packet_analyzer
+### cmd/analyzer
 I wish I'd thought to build this tool back in 2014, it's by far the most useful one I've ever written for this project. Essentially this utility exist acts as a mechanism for capturing packet logs in a structured format so that additional tools can be written to spot differences in what Archon is doing vs the other servers.
 
 Quick summary of the modes in `man`ish form:
@@ -50,11 +58,20 @@ packet_analyzer [mode] [mode args]
         Takes one or more .session files as arguments and generates a more human readable form of each
         packet sent alongside any printable characters. Generates a [session_file]_comact.txt file for
         each session file input.
+
+    aggregate [session file...]:
+        Takes one or more .session files as arguments, aggregates them in a fixed order, and renders a
+        Markdown file (with collapsible sections if you pass `-collapse`) with all of the packets.
 ```
 The best about about this tool is being able to combine the summary/compact functions with tools like `diff` to show exactly what Archon sent vs what the other servers sent.
 
-This is the code I added to my version of tethealla. You'll want to add this to the encryptcopy, decryptcopy, and welcome messages.
+### cmd/patcher
+Handy utility for patching PSOBB executables. I used this for generating the clients in my setup above. Usage instructions are in both the package docs as well as README.md.
 
+## Tethealla
+I have a fairly heavily modified/annotated version of Tethealla that I use for reference. You can either ask for a copy of mine, or use the original version and add any other modifications/annotations yourself. 
+
+In order to get Tethealla to send packets to the analyzer for instance, you need to add the following code to the encryptcopy, decryptcopy, and welcome messages:
 ```c
 typedef struct st_packet_analyzer_pkt {
 	char server_name[10];
@@ -112,17 +129,3 @@ void send_packet_analyzer_packet(
 	free(buffer);
 }
 ```
-
-### cmd/patcher
-Handy utility for patching PSOBB executables. I used this for generating the clients in my setup above. Usage instructions are in both the package docs as well as README.md.
-
-### godoc
-Most of the exported functions, packages, and classes in archon's codebase have docstrings. The documentation should be somewhat helpful if you run `godoc` against the codebase.
-
-## Regenerating gRPC Definitions
-
-To make changes to the Shipgate's API you'll nee to update the proto file definitions and generated code. Assuming you have protoc and the go extension installed ([instructions](https://grpc.io/docs/tutorials/basic/go/)):
-
-    protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative internal/server/shipgate/api/api.proto
-
-Commit everything that gets generated by that command.
